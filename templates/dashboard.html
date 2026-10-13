@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Provenance Guard · Analytics</title>
+  <style>
+    :root { color-scheme: light; font: 17px/1.6 system-ui, sans-serif; color: #172d32; background: #f1f5f3; }
+    body { max-width: 980px; margin: 3rem auto; padding: 0 1.5rem; }
+    header { border-bottom: 3px solid #137b68; margin-bottom: 2rem; }
+    h1 { margin-bottom: .3rem; line-height: 1.2; } h2 { font-size: 1.2rem; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+    article { background: white; padding: 1.2rem; border-radius: 10px; border: 1px solid #d3dfda; }
+    .value { font-size: 2rem; font-weight: 700; color: #116c5d; margin: 0; }
+    table { width: 100%; border-collapse: collapse; background: white; }
+    th, td { text-align: left; padding: .8rem; border-bottom: 1px solid #d3dfda; }
+    a { color: #116c5d; } footer { margin-top: 2rem; font-size: .9rem; }
+  </style>
+</head>
+<body>
+<header><p>PROVENANCE GUARD</p><h1>Attribution overview</h1><p>Stored submissions and appeals in this local instance.</p></header>
+<section class="metrics" aria-label="Summary metrics">
+  <article><h2>Submissions</h2><p class="value">{{ stats.total_submissions }}</p></article>
+  <article><h2>Appeal rate</h2><p class="value">{{ '%.1f'|format(stats.appeal_rate * 100) }}%</p><small>Distinct submissions appealed</small></article>
+  <article><h2>Average confidence</h2><p class="value">{{ '%.3f'|format(stats.average_confidence) }}</p><small>Distance from the uncertain midpoint</small></article>
+</section>
+<h2>Original attribution distribution</h2>
+<table><thead><tr><th scope="col">Attribution</th><th scope="col">Count</th></tr></thead><tbody>
+{% for name, count in stats.attribution_distribution.items() %}<tr><th scope="row">{{ name }}</th><td>{{ count }}</td></tr>{% endfor %}
+</tbody></table>
+<h2>Content types</h2>
+<table><thead><tr><th scope="col">Type</th><th scope="col">Count</th></tr></thead><tbody>
+{% for name, count in stats.content_type_distribution.items() %}<tr><th scope="row">{{ name }}</th><td>{{ count }}</td></tr>{% endfor %}
+</tbody></table>
+<p>{{ stats.total_appeals }} appeal events across {{ stats.appealed_submissions }} submissions. Original decisions remain preserved during review.</p>
+<footer>Automated attribution can be wrong. Confidence is not a calibrated probability. Self-attested credentials do not prove authorship.<br><a href="/analytics">Analytics JSON</a> · <a href="/log">Audit log</a> · <a href="/health">Health</a></footer>
+</body></html>
