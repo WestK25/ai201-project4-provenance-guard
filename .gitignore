@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+.venv.nosync/
+/.venv
+__pycache__/
+*.pyc
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+instance/
+*.log
+.DS_Store
+.coverage
+htmlcov/
