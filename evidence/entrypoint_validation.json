@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "tested_at_utc": "2026-10-12T20:40:19.543130+00:00",
+  "command": "python app.py",
+  "port": 5050,
+  "health": {
+    "status": "ok",
+    "model": "openai/gpt-oss-120b",
+    "semantic_configured": true,
+    "rate_limit": "10 per minute;100 per day"
+  },
+  "dashboard_http_status": 200,
+  "test_database": "isolated temporary SQLite database",
+  "server_stopped": true
+}

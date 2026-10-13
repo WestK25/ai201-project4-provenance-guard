@@ -1,0 +1,169 @@
+{
+  "started_at_utc": "2026-10-12T20:38:10.250680+00:00",
+  "mode": "Real local HTTP requests and live Groq; no mocked detector.",
+  "fixture_note": "AI-generated after the initial live run to exercise the conservative AI boundary; a deliberately repetitive diagnostic, not a natural-text accuracy sample.",
+  "action_note": "All submissions, appeal statements, and attestations in this run are programmatic synthetic test actions, not human reviews or real creator verification.",
+  "prompt_sha256": "867a6da6ce71ee99ddbe0ce089c222535d93cd14828b4f4c91d2a2bd69ae020b",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "http_status": 200,
+      "response": {
+        "status": "ok",
+        "model": "openai/gpt-oss-120b",
+        "semantic_configured": true,
+        "rate_limit": "10 per minute;100 per day"
+      },
+      "retry_after": null
+    },
+    {
+      "method": "POST",
+      "path": "/submit",
+      "http_status": 201,
+      "response": {
+        "content_id": "a90b0434-e4f4-429f-886d-7dab09a949cf",
+        "creator_id": "synthetic-boundary-probe",
+        "timestamp": "2026-10-12T20:38:45.833+00:00",
+        "content_type": "text",
+        "status": "classified",
+        "content": {
+          "text": "Furthermore, responsible innovation enables stakeholders to evaluate emerging opportunities, coordinate strategic priorities, and implement comprehensive frameworks that promote sustainable progress across diverse communities and organizations. Furthermore, responsible innovation enables stakeholders to evaluate emerging opportunities, coordinate strategic priorities, and implement comprehensive frameworks that promote sustainable progress across diverse communities and organizations. Furthermore, responsible innovation enables stakeholders to evaluate emerging opportunities, coordinate strategic priorities, and implement comprehensive frameworks that promote sustainable progress across diverse communities and organizations. Furthermore, responsible innovation enables stakeholders to evaluate emerging opportunities, coordinate strategic priorities, and implement comprehensive frameworks that promote sustainable progress across diverse communities and organizations. Furthermore, responsible innovation enables stakeholders to evaluate emerging opportunities, coordinate strategic priorities, and implement comprehensive frameworks that promote sustainable progress across diverse communities and organizations. Furthermore, responsible innovation enables stakeholders to evaluate emerging opportunities, coordinate strategic priorities, and implement comprehensive frameworks that promote sustainable progress across diverse communities and organizations."
+        },
+        "ai_likelihood": 0.9204999999999999,
+        "confidence": 0.8409999999999997,
+        "attribution": "likely_ai",
+        "label": "This content is likely AI-generated. Multiple signals indicate strong AI involvement, but automated detection can be wrong. The creator may appeal this result.",
+        "uncertainty_reasons": [],
+        "weights": {
+          "llm": 0.5,
+          "structural": 0.3,
+          "lexical": 0.2
+        },
+        "llm_score": 0.85,
+        "structural_score": 0.9849999999999999,
+        "lexical_score": 1.0,
+        "signals": {
+          "llm": {
+            "score": 0.85,
+            "status": "ok",
+            "reason": "The passage consists of highly generic, repetitive phrasing with no concrete examples or specific details. It uses polished, formal language and repeated sentence structures typical of AI-generated text, lacking the variability and situational nuance often found in human writing.",
+            "model": "openai/gpt-oss-120b",
+            "response_id": "chatcmpl-5d23b33a-8450-49c6-9588-1ad4ef775f85"
+          },
+          "structural": {
+            "score": 0.9849999999999999,
+            "status": "ok",
+            "metrics": {
+              "sentence_count": 6,
+              "mean_sentence_length": 25,
+              "sentence_length_variance": 0,
+              "sentence_length_cv": 0.0,
+              "punctuation_density": 0.016337644656228726,
+              "clauses_per_sentence": 3.0,
+              "uniformity": 1.0,
+              "sustained_length": 0.95,
+              "clause_density": 1.0,
+              "reliability": 1.0,
+              "raw_score": 0.9849999999999999
+            }
+          },
+          "lexical": {
+            "score": 1.0,
+            "status": "ok",
+            "metrics": {
+              "token_count": 150,
+              "type_token_ratio": 0.16,
+              "repeated_trigram_fraction": 0.831081081081081,
+              "marker_count": 12,
+              "marker_density": 0.08,
+              "low_diversity": 1.0,
+              "repetition": 1.0,
+              "normalized_marker_density": 1.0,
+              "reliability": 1.0,
+              "raw_score": 1.0
+            }
+          }
+        },
+        "verified_human_credential": null
+      },
+      "retry_after": "60"
+    }
+  ],
+  "validation_samples": {
+    "uniform_synthetic_ai": {
+      "content_id": "a90b0434-e4f4-429f-886d-7dab09a949cf",
+      "creator_id": "synthetic-boundary-probe",
+      "timestamp": "2026-10-12T20:38:45.833+00:00",
+      "content_type": "text",
+      "status": "classified",
+      "content": {
+        "text": "Furthermore, responsible innovation enables stakeholders to evaluate emerging opportunities, coordinate strategic priorities, and implement comprehensive frameworks that promote sustainable progress across diverse communities and organizations. Furthermore, responsible innovation enables stakeholders to evaluate emerging opportunities, coordinate strategic priorities, and implement comprehensive frameworks that promote sustainable progress across diverse communities and organizations. Furthermore, responsible innovation enables stakeholders to evaluate emerging opportunities, coordinate strategic priorities, and implement comprehensive frameworks that promote sustainable progress across diverse communities and organizations. Furthermore, responsible innovation enables stakeholders to evaluate emerging opportunities, coordinate strategic priorities, and implement comprehensive frameworks that promote sustainable progress across diverse communities and organizations. Furthermore, responsible innovation enables stakeholders to evaluate emerging opportunities, coordinate strategic priorities, and implement comprehensive frameworks that promote sustainable progress across diverse communities and organizations. Furthermore, responsible innovation enables stakeholders to evaluate emerging opportunities, coordinate strategic priorities, and implement comprehensive frameworks that promote sustainable progress across diverse communities and organizations."
+      },
+      "ai_likelihood": 0.9204999999999999,
+      "confidence": 0.8409999999999997,
+      "attribution": "likely_ai",
+      "label": "This content is likely AI-generated. Multiple signals indicate strong AI involvement, but automated detection can be wrong. The creator may appeal this result.",
+      "uncertainty_reasons": [],
+      "weights": {
+        "llm": 0.5,
+        "structural": 0.3,
+        "lexical": 0.2
+      },
+      "llm_score": 0.85,
+      "structural_score": 0.9849999999999999,
+      "lexical_score": 1.0,
+      "signals": {
+        "llm": {
+          "score": 0.85,
+          "status": "ok",
+          "reason": "The passage consists of highly generic, repetitive phrasing with no concrete examples or specific details. It uses polished, formal language and repeated sentence structures typical of AI-generated text, lacking the variability and situational nuance often found in human writing.",
+          "model": "openai/gpt-oss-120b",
+          "response_id": "chatcmpl-5d23b33a-8450-49c6-9588-1ad4ef775f85"
+        },
+        "structural": {
+          "score": 0.9849999999999999,
+          "status": "ok",
+          "metrics": {
+            "sentence_count": 6,
+            "mean_sentence_length": 25,
+            "sentence_length_variance": 0,
+            "sentence_length_cv": 0.0,
+            "punctuation_density": 0.016337644656228726,
+            "clauses_per_sentence": 3.0,
+            "uniformity": 1.0,
+            "sustained_length": 0.95,
+            "clause_density": 1.0,
+            "reliability": 1.0,
+            "raw_score": 0.9849999999999999
+          }
+        },
+        "lexical": {
+          "score": 1.0,
+          "status": "ok",
+          "metrics": {
+            "token_count": 150,
+            "type_token_ratio": 0.16,
+            "repeated_trigram_fraction": 0.831081081081081,
+            "marker_count": 12,
+            "marker_density": 0.08,
+            "low_diversity": 1.0,
+            "repetition": 1.0,
+            "normalized_marker_density": 1.0,
+            "reliability": 1.0,
+            "raw_score": 1.0
+          }
+        }
+      },
+      "verified_human_credential": null
+    }
+  },
+  "status": "PASS",
+  "model": "openai/gpt-oss-120b",
+  "scope": "Additional synthetic boundary probe only; see live_validation.json for the complete workflow.",
+  "label_variants_observed": [
+    "likely_ai"
+  ],
+  "server_stopped": true,
+  "finished_at_utc": "2026-10-12T20:38:46.330590+00:00"
+}

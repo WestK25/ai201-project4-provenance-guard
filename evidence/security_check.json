@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "checked_at_utc": "2026-10-13T01:49:51.658861+00:00",
+  "files_scanned": 29,
+  "known_key_checked": true,
+  "local_document_links_checked": 45,
+  "env_ignored": true,
+  "runtime_ignore_checks": {
+    ".env": true,
+    ".env.local": true,
+    ".venv": true,
+    ".venv.nosync/example": true,
+    "instance/example.sqlite3": true,
+    "example.sqlite3-wal": true,
+    "example.sqlite3-shm": true,
+    "example.db": true,
+    "example.db-journal": true,
+    "__pycache__/example.pyc": true,
+    "example.log": true
+  },
+  "env_example_safe": true,
+  "env_example_not_ignored": true,
+  "issues": [],
+  "secret_values_printed": false
+}

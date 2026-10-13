@@ -1,0 +1,526 @@
+{
+  "status": "PASS",
+  "audited_at_utc": "2026-10-13T01:49:51.574492+00:00",
+  "scope": "Local rubric evidence self-audit, not an awarded grade or independent authorship benchmark.",
+  "required_targets_supported": 25,
+  "stretch_targets_supported": 4,
+  "unit_tests": 53,
+  "targets": [
+    {
+      "target": "Content Submission Endpoint",
+      "points": 3,
+      "category": "required",
+      "status": "PASS",
+      "files": [
+        "app.py"
+      ],
+      "functions": [
+        "app.py:create_app.submit"
+      ],
+      "readme_section": "API Endpoints",
+      "tests": [
+        "tests/test_project.py:test_valid_submit",
+        "tests/test_project.py:test_missing_json",
+        "tests/test_project.py:test_empty_text",
+        "tests/test_project.py:test_missing_creator"
+      ],
+      "endpoint": "POST /submit",
+      "checks": {
+        "live_http_201_with_required_fields": true,
+        "source_files_exist": true,
+        "referenced_tests_exist_and_suite_passed": true,
+        "readme_section_exists": true,
+        "referenced_functions_exist": true
+      },
+      "actual_output": {
+        "reference": "live_validation.json:requests and ai_boundary_validation.json:requests",
+        "successful_classifications": 8
+      }
+    },
+    {
+      "target": "Multi-Signal Detection",
+      "points": 2,
+      "category": "required",
+      "status": "PASS",
+      "files": [
+        "detectors.py",
+        "app.py"
+      ],
+      "functions": [
+        "detectors.py:GroqSignal.score",
+        "detectors.py:structural_signal",
+        "detectors.py:lexical_signal"
+      ],
+      "readme_section": "Detection Signals",
+      "tests": [
+        "tests/test_project.py:test_structural_and_lexical_are_distinct",
+        "tests/test_project.py:test_deterministic_bounds"
+      ],
+      "endpoint": "POST /submit",
+      "checks": {
+        "three_successful_live_signals": true,
+        "source_files_exist": true,
+        "referenced_tests_exist_and_suite_passed": true,
+        "readme_section_exists": true,
+        "referenced_functions_exist": true
+      },
+      "actual_output": {
+        "reference": "live_validation.json:validation_samples.*.signals",
+        "signal_names": [
+          "llm",
+          "structural",
+          "lexical"
+        ]
+      }
+    },
+    {
+      "target": "Confidence Scoring",
+      "points": 2,
+      "category": "required",
+      "status": "PASS",
+      "files": [
+        "scoring.py",
+        "config.py"
+      ],
+      "functions": [
+        "scoring.py:combine"
+      ],
+      "readme_section": "Ensemble and Confidence Scoring",
+      "tests": [
+        "tests/test_project.py:test_weighted_known_answer",
+        "tests/test_project.py:test_threshold_boundaries",
+        "tests/test_project.py:test_confidence_extremes"
+      ],
+      "endpoint": "POST /submit",
+      "checks": {
+        "live_arithmetic_matches": true,
+        "noticeable_spread": true,
+        "specified_weights_thresholds": true,
+        "source_files_exist": true,
+        "referenced_tests_exist_and_suite_passed": true,
+        "readme_section_exists": true,
+        "referenced_functions_exist": true
+      },
+      "actual_output": {
+        "reference": "live_validation.json:validation_samples",
+        "ai_likelihood_spread": 0.4384811682876628,
+        "confidence_spread": 0.7132429159093381
+      }
+    },
+    {
+      "target": "Transparency Label",
+      "points": 3,
+      "category": "required",
+      "status": "PASS",
+      "files": [
+        "labels.py",
+        "scoring.py",
+        "planning.md",
+        "README.md"
+      ],
+      "functions": [
+        "scoring.py:combine"
+      ],
+      "readme_section": "Transparency Labels",
+      "tests": [
+        "tests/test_project.py:test_all_labels_differ",
+        "tests/test_project.py:test_all_three_labels_reachable_over_api"
+      ],
+      "endpoint": "POST /submit",
+      "checks": {
+        "exact_strings_match": true,
+        "all_live_variants": true,
+        "source_files_exist": true,
+        "referenced_tests_exist_and_suite_passed": true,
+        "readme_section_exists": true,
+        "referenced_functions_exist": true
+      },
+      "actual_output": {
+        "reference": "live_validation.json and ai_boundary_validation.json:validation_samples",
+        "labels_observed": [
+          "likely_ai",
+          "likely_human",
+          "uncertain"
+        ]
+      }
+    },
+    {
+      "target": "Appeals",
+      "points": 2,
+      "category": "required",
+      "status": "PASS",
+      "files": [
+        "app.py",
+        "storage.py"
+      ],
+      "functions": [
+        "app.py:create_app.appeal",
+        "storage.py:Storage.appeal"
+      ],
+      "readme_section": "Appeals",
+      "tests": [
+        "tests/test_project.py:test_appeal_preserves_original",
+        "tests/test_project.py:test_appeal_nonexistent"
+      ],
+      "endpoint": "POST /appeal; GET /log",
+      "checks": {
+        "original_preserved": true,
+        "current_under_review": true,
+        "linked_reasoning_logged": true,
+        "source_files_exist": true,
+        "referenced_tests_exist_and_suite_passed": true,
+        "readme_section_exists": true,
+        "referenced_functions_exist": true
+      },
+      "actual_output": {
+        "reference": "live_validation.json:appeal_check and audit_snapshot",
+        "status": "PASS",
+        "original_content_id": "f1d9c044-7b89-4278-a817-d40b46138442",
+        "appeal_id": "d6837ac3-618a-4953-a7de-f80d06f48b6b",
+        "original_decision_preserved": true,
+        "current_status": "under_review"
+      }
+    },
+    {
+      "target": "Rate Limiting",
+      "points": 2,
+      "category": "required",
+      "status": "PASS",
+      "files": [
+        "app.py",
+        "config.py"
+      ],
+      "functions": [
+        "app.py:create_app"
+      ],
+      "readme_section": "Rate Limiting",
+      "tests": [
+        "tests/test_project.py:test_rate_limit_observed_429",
+        "tests/test_project.py:test_metadata_shares_submission_limit"
+      ],
+      "endpoint": "POST /submit; POST /submit-metadata",
+      "checks": {
+        "live_429": true,
+        "exact_limit": true,
+        "source_files_exist": true,
+        "referenced_tests_exist_and_suite_passed": true,
+        "readme_section_exists": true,
+        "referenced_functions_exist": true
+      },
+      "actual_output": {
+        "reference": "live_validation.json:rate_limit_check",
+        "status": "PASS",
+        "limit": "10 per minute;100 per day",
+        "successful_submissions_before_probe": 7,
+        "probe_statuses": [
+          400,
+          400,
+          400,
+          429
+        ],
+        "note": "Malformed submissions also consume the shared IP budget; these rate-limit probes did not call Groq."
+      }
+    },
+    {
+      "target": "Audit Log",
+      "points": 3,
+      "category": "required",
+      "status": "PASS",
+      "files": [
+        "storage.py",
+        "README.md"
+      ],
+      "functions": [
+        "storage.py:Storage.log",
+        "storage.py:Storage.event"
+      ],
+      "readme_section": "Audit Log",
+      "tests": [
+        "tests/test_project.py:test_audit_structure",
+        "tests/test_project.py:test_failed_event_rolls_back_submission",
+        "tests/test_project.py:test_storage_persists_after_new_connection"
+      ],
+      "endpoint": "GET /log",
+      "checks": {
+        "three_or_more_events": true,
+        "classification_fields_complete": true,
+        "readme_matches_actual_events": true,
+        "readme_includes_actual_appeal": true,
+        "source_files_exist": true,
+        "referenced_tests_exist_and_suite_passed": true,
+        "readme_section_exists": true,
+        "referenced_functions_exist": true
+      },
+      "actual_output": {
+        "reference": "live_validation.json:audit_snapshot",
+        "event_count": 8,
+        "classification_count": 7,
+        "appeal_count": 1,
+        "readme_entries": 3
+      }
+    },
+    {
+      "target": "planning.md",
+      "points": 4,
+      "category": "required",
+      "status": "PASS",
+      "files": [
+        "planning.md",
+        "evidence/planning_sequence.json"
+      ],
+      "functions": [
+        "scoring.py:combine",
+        "storage.py:Storage.appeal"
+      ],
+      "readme_section": "Validation",
+      "tests": [
+        "tests/test_project.py:test_threshold_boundaries",
+        "tests/test_project.py:test_appeal_preserves_original"
+      ],
+      "endpoint": "Design for all documented endpoints",
+      "checks": {
+        "required_plan_sections": true,
+        "exact_label_variants": true,
+        "local_creation_order": true,
+        "current_plan_hash": true,
+        "specific_edge_cases": true,
+        "milestone_tool_plans": true,
+        "source_files_exist": true,
+        "referenced_tests_exist_and_suite_passed": true,
+        "readme_section_exists": true,
+        "referenced_functions_exist": true
+      },
+      "actual_output": {
+        "reference": "planning_sequence.json",
+        "local_plan_precedes_code": true,
+        "git_history_proof_claimed": false
+      }
+    },
+    {
+      "target": "README",
+      "points": 2,
+      "category": "required",
+      "status": "PASS",
+      "files": [
+        "README.md",
+        "evidence/validation_changes.json"
+      ],
+      "functions": [
+        "app.py:create_app"
+      ],
+      "readme_section": "Spec Reflection",
+      "tests": [
+        "tests/test_project.py:test_root_and_health",
+        "tests/test_project.py:test_short_input_uncertain"
+      ],
+      "endpoint": "GET /health; GET /dashboard",
+      "checks": {
+        "specific_limitations": true,
+        "recorded_actual_divergence": true,
+        "retested_entrypoint": true,
+        "source_files_exist": true,
+        "referenced_tests_exist_and_suite_passed": true,
+        "readme_section_exists": true,
+        "referenced_functions_exist": true
+      },
+      "actual_output": {
+        "reference": "validation_changes.json and entrypoint_validation.json",
+        "startup_port": 5050,
+        "health_status": "ok"
+      }
+    },
+    {
+      "target": "AI Usage",
+      "points": 2,
+      "category": "required",
+      "status": "PASS",
+      "files": [
+        "README.md",
+        "planning.md",
+        "prompts/semantic.txt"
+      ],
+      "functions": [
+        "detectors.py:GroqSignal.score",
+        "storage.py:Storage.appeal"
+      ],
+      "readme_section": "AI Usage",
+      "tests": [
+        "tests/test_project.py:test_semantic_request_is_structured",
+        "tests/test_project.py:test_appeal_preserves_original"
+      ],
+      "endpoint": "POST /submit; POST /appeal",
+      "checks": {
+        "two_specific_constrained_uses": true,
+        "automated_checks_attributed_to_codex": true,
+        "source_files_exist": true,
+        "referenced_tests_exist_and_suite_passed": true,
+        "readme_section_exists": true,
+        "referenced_functions_exist": true
+      },
+      "actual_output": {
+        "reference": "README.md:AI Usage; validation_changes.json",
+        "uses": [
+          "M3/M4 detectors, schema parsing and scoring constraints",
+          "M5 transactional appeals, live rate-limit evidence and observed startup correction"
+        ]
+      }
+    },
+    {
+      "target": "Ensemble Detection",
+      "points": 1,
+      "category": "stretch",
+      "status": "PASS",
+      "files": [
+        "detectors.py",
+        "scoring.py"
+      ],
+      "functions": [
+        "detectors.py:structural_signal",
+        "detectors.py:lexical_signal",
+        "scoring.py:combine"
+      ],
+      "readme_section": "Ensemble Detection",
+      "tests": [
+        "tests/test_project.py:test_structural_and_lexical_are_distinct",
+        "tests/test_project.py:test_weighted_known_answer"
+      ],
+      "endpoint": "POST /submit",
+      "checks": {
+        "three_distinct_measurements": true,
+        "weighted_conflict_resolution": true,
+        "source_files_exist": true,
+        "referenced_tests_exist_and_suite_passed": true,
+        "readme_section_exists": true,
+        "referenced_functions_exist": true
+      },
+      "actual_output": {
+        "reference": "live_validation.json:validation_samples",
+        "weights": {
+          "llm": 0.5,
+          "structural": 0.3,
+          "lexical": 0.2
+        }
+      }
+    },
+    {
+      "target": "Provenance Certificate",
+      "points": 1,
+      "category": "stretch",
+      "status": "PASS",
+      "files": [
+        "app.py",
+        "storage.py"
+      ],
+      "functions": [
+        "storage.py:Storage.verify_human",
+        "storage.py:Storage.certificate"
+      ],
+      "readme_section": "Provenance Certificate",
+      "tests": [
+        "tests/test_project.py:test_certificate_and_later_content",
+        "tests/test_project.py:test_certificate_requires_more_than_creator"
+      ],
+      "endpoint": "POST /verify-human; POST /submit",
+      "checks": {
+        "subsequent_certificate_matches": true,
+        "self_attestation_disclosed": true,
+        "source_files_exist": true,
+        "referenced_tests_exist_and_suite_passed": true,
+        "readme_section_exists": true,
+        "referenced_functions_exist": true
+      },
+      "actual_output": {
+        "reference": "live_validation.json:certificate_check",
+        "certificate_id": "74f31e94-88c2-43e5-8958-c481e72fc18a",
+        "verification_status": "self_attested",
+        "subsequent_content_id": "c98f11a8-fa86-40cc-87c3-8eefe16b855e"
+      }
+    },
+    {
+      "target": "Analytics Dashboard",
+      "points": 1,
+      "category": "stretch",
+      "status": "PASS",
+      "files": [
+        "storage.py",
+        "templates/dashboard.html"
+      ],
+      "functions": [
+        "storage.py:Storage.analytics",
+        "app.py:create_app.dashboard"
+      ],
+      "readme_section": "Analytics Dashboard",
+      "tests": [
+        "tests/test_project.py:test_analytics_empty",
+        "tests/test_project.py:test_analytics_distinct_appeals",
+        "tests/test_project.py:test_dashboard_renders"
+      ],
+      "endpoint": "GET /analytics; GET /dashboard",
+      "checks": {
+        "attribution_counts_match_log": true,
+        "appeal_rate_matches_log": true,
+        "average_matches_log": true,
+        "html_rendered_live": true,
+        "source_files_exist": true,
+        "referenced_tests_exist_and_suite_passed": true,
+        "readme_section_exists": true,
+        "referenced_functions_exist": true
+      },
+      "actual_output": {
+        "reference": "live_validation.json:analytics_check and dashboard_check",
+        "total_submissions": 7,
+        "attribution_distribution": {
+          "likely_ai": 0,
+          "likely_human": 2,
+          "uncertain": 5
+        },
+        "appeal_rate": 0.14285714285714285,
+        "total_appeals": 1,
+        "appealed_submissions": 1,
+        "average_confidence": 0.4591721759887823,
+        "content_type_distribution": {
+          "text": 6,
+          "metadata": 1
+        },
+        "dashboard_http_status": 200
+      }
+    },
+    {
+      "target": "Second Content Type",
+      "points": 1,
+      "category": "stretch",
+      "status": "PASS",
+      "files": [
+        "app.py",
+        "detectors.py"
+      ],
+      "functions": [
+        "app.py:create_app.submit_metadata",
+        "detectors.py:metadata_signals"
+      ],
+      "readme_section": "Second Content Type: Structured Metadata",
+      "tests": [
+        "tests/test_project.py:test_metadata_endpoint",
+        "tests/test_project.py:test_metadata_preserves_fields",
+        "tests/test_project.py:test_metadata_validation"
+      ],
+      "endpoint": "POST /submit-metadata",
+      "checks": {
+        "typed_object_preserved": true,
+        "field_aware_pipeline": true,
+        "three_live_signals": true,
+        "source_files_exist": true,
+        "referenced_tests_exist_and_suite_passed": true,
+        "readme_section_exists": true,
+        "referenced_functions_exist": true
+      },
+      "actual_output": {
+        "reference": "live_validation.json:metadata_check",
+        "content_id": "e6e6c459-f748-47fb-898d-693197cd575b",
+        "content_type": "metadata",
+        "ai_likelihood": 0.3229198717948718,
+        "confidence": 0.3541602564102564
+      }
+    }
+  ]
+}

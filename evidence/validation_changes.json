@@ -1,0 +1,17 @@
+{
+  "observed_at_utc": "2026-10-12T20:39:43.874558+00:00",
+  "application_change": {
+    "observation": "Binding 127.0.0.1:5000 failed with errno 48, Address already in use; port 5050 was available.",
+    "before": "app.py bound to fixed port 5000.",
+    "after": "app.py uses PORT, default 5050; .env.example documents the setting.",
+    "reason": "Make the documented entry point work on the actual local machine without interrupting the existing service."
+  },
+  "validation_extension": {
+    "observation": "The initial live run reached likely_human and uncertain; the repetitive synthetic sample scored 0.8363, below the unchanged 0.85 AI threshold.",
+    "action": "Added a separately disclosed, more uniform synthetic boundary probe and ran it through real HTTP and Groq.",
+    "result": "The additional probe returned likely_ai at ai_likelihood 0.9205 and confidence 0.8410.",
+    "interpretation": "This verifies branch reachability, not real-world accuracy. Weights and thresholds were not relaxed."
+  },
+  "weights_changed": false,
+  "thresholds_changed": false
+}

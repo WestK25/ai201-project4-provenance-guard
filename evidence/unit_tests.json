@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "total": 53,
+  "passed": 53,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "seconds": 0.193,
+  "command": "python -m unittest discover -s tests -v",
+  "network": "Groq mocked; unit tests make no network calls.",
+  "recorded_at_utc": "2026-10-13T01:49:51.506456+00:00",
+  "tests_sha256": "b42628d7231a318bce65f396789a757c923cffce082ccaa71e15f2edcdaca6aa"
+}
