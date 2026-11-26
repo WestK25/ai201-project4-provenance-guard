@@ -38,7 +38,6 @@ Live testing is separate and makes real Groq requests. New output paths preserve
 python scripts/live_validation.py --output evidence/live_validation_repeat.json
 python scripts/live_validation.py --boundary-only --output evidence/ai_boundary_repeat.json
 python scripts/check_project.py
-python scripts/audit_rubric.py
 ```
 
 The live runner uses a temporary SQLite database and stops its HTTP server after the run. The normal application's database starts empty under `instance/`; test data is not silently loaded into normal use.
@@ -277,7 +276,7 @@ The first repetitive synthetic sample scored 0.8363 and remained uncertain. I th
 
 I also tested the actual `python app.py` entry point after finding port 5000 occupied. Port 5050 served health and dashboard requests successfully, and the process stopped cleanly. Both live validation servers also shut down. [Entry-point evidence](evidence/entrypoint_validation.json), [observed changes](evidence/validation_changes.json).
 
-My initial plan and stretch plan preceded application files. [The local planning sequence](evidence/planning_sequence.json) records timestamps and hashes without claiming Git-history proof. The [rubric self-audit](evidence/rubric_audit.md) maps evidence to targets; it does not claim an awarded grade.
+My initial plan and stretch plan preceded application files. [The local planning sequence](evidence/planning_sequence.json) records timestamps and hashes without claiming Git-history proof.
 
 ## Known Limitations
 
@@ -304,6 +303,8 @@ First, I supplied the M3/M4 detector and scoring requirements. Codex produced th
 
 Second, I supplied the M5 appeals, storage, rate-limit, and testing requirements. Codex produced the transactional SQLite flow and test suite. I required preservation of original classifications, real observed HTTP 429 responses, and separate live evidence. Testing exposed the occupied default port, and the implementation was corrected and retested as documented above. The extra synthetic probe addressed a coverage gap without weakening the threshold. Codex made and retested these changes under my testing instructions.
 
+Third, Codex ran a documentation review before the first commit, and I approved that pre-commit review before the repository history was created. It corrected three overstatements in the draft wording: the discourse-marker list is now described as disclosed in source rather than externally validated, preserved decisions are no longer implied to be tamper-resistant, and automated checks are distinguished from personal review. The design did not change. [The planning sequence](evidence/planning_sequence.json) records these corrections with the earlier timestamps and hashes preserved.
+
 The synthetic examples and metadata stories are test fixtures. Attestation and appeal API calls are automated exercises, not fabricated human verification or review. I have kept the model prompt and actual outputs so the assistance and its limits are inspectable.
 
 ## Repository Files and Security
@@ -316,8 +317,8 @@ The synthetic examples and metadata stories are test fixtures. Attestation and a
 | `templates/dashboard.html` | Local analytics interface. |
 | `prompts/semantic.txt` | Exact reproducible semantic prompt. |
 | `tests/` | Offline tests and disclosed validation fixtures. |
-| `scripts/` | Repeatable live validation, test-result recording, security checks, and rubric audit. |
-| `evidence/` | Actual live responses, tests, planning sequence, corrections, and audit. |
+| `scripts/` | Repeatable live validation, test-result recording, and security checks. |
+| `evidence/` | Actual live responses, tests, planning sequence, corrections, and security check. |
 | `planning.md`, `requirements*.txt`, `.env.example` | Design, setup, and dependency configuration. |
 
 I ignore `.env`, virtual environments, runtime databases, logs, and bytecode. The local key is stored with owner-only file permissions and never printed. The security check scans files intended for version control, including untracked files, and checks local documentation links.

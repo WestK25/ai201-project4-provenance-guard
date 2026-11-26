@@ -1,4 +1,4 @@
-"""Check uncommitted source files, local document links, and secret exclusions."""
+"""Check project files, local document links, and secret exclusions."""
 from pathlib import Path
 from datetime import datetime, timezone
 import json
@@ -46,7 +46,7 @@ def main():
     tracked=subprocess.check_output(['git','ls-files'],cwd=ROOT,text=True).splitlines()
     if '.env' in tracked:issues.append({'problem':'.env is tracked.'})
     links=0
-    for path in [ROOT/'README.md',ROOT/'planning.md',ROOT/'evidence/rubric_audit.md']:
+    for path in [ROOT/'README.md',ROOT/'planning.md']:
         if not path.exists():issues.append({'file':path.name,'problem':'Required documentation missing.'});continue
         for target in re.findall(r'!?\[[^\]]*\]\(([^)]+)\)',path.read_text()):
             url=urlsplit(target)
