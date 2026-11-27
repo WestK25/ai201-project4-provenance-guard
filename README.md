@@ -315,7 +315,6 @@ Second, I supplied the M5 appeals, storage, rate-limit, and testing requirements
 Third, Codex ran a documentation review before the first commit, and I approved that pre-commit review before the repository history was created. It corrected three overstatements in the draft wording: the discourse-marker list is now described as disclosed in source rather than externally validated, preserved decisions are no longer implied to be tamper-resistant, and automated checks are distinguished from personal review. The design did not change. [The planning sequence](evidence/planning_sequence.json) records these corrections with the earlier timestamps and hashes preserved.
 
 Fourth, I had Claude (Anthropic) audit the finished project before submission:
-- It removed an internal rubric self-audit that did not belong in the repository.
 - It confirmed that `config.py`, `scoring.py`, the tests and this README use the same weights, thresholds and rate limit.
 - It reran the 53 offline tests, all passing.
 - It exercised every endpoint over local HTTP on 2026-11-27 with the Groq key blanked, so no external call could be made:
