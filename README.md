@@ -2,7 +2,16 @@
 
 ## Project Overview
 
-I built Provenance Guard as a local Flask prototype for explaining automated authorship estimates and allowing appeals. It combines a Groq semantic signal with two deterministic signals, reports uncertainty, and stores the original decision. I specified the three-signal design, conservative thresholds, confidence formula, SQLite storage, and testing requirements in my project brief, then used Codex to help implement them.
+Automated "AI or human?" verdicts are usually opaque: one score, no explanation and no way to contest it. Provenance Guard is a Flask API built around the opposite principle, that an authorship estimate should be transparent and contestable. For each submission it:
+- combines three independent signals: an LLM judgement from Groq (50%), structural stylometry (30%) and lexical repetition (20%);
+- labels a result *likely AI* or *likely human* only past conservative thresholds (≥ 0.85 and ≤ 0.20), and otherwise says it is uncertain;
+- returns every signal score and the reason for any uncertainty;
+- logs every decision;
+- lets the creator appeal, which moves the item to `under_review` while preserving the original decision.
+
+Submissions are rate-limited to 10 per minute.
+
+I specified the three-signal design, the conservative thresholds, the confidence formula, SQLite storage and the testing requirements in my project brief, then used Codex to implement them. The result is a local prototype with 53 offline tests and a recorded live run against Groq.
 
 This is a style-based estimate, not proof that a particular person or model wrote something. I would not use it alone to make an academic or disciplinary decision. The certificate feature records an attestation; it does not independently establish identity or authorship.
 
@@ -304,6 +313,20 @@ First, I supplied the M3/M4 detector and scoring requirements. Codex produced th
 Second, I supplied the M5 appeals, storage, rate-limit, and testing requirements. Codex produced the transactional SQLite flow and test suite. I required preservation of original classifications, real observed HTTP 429 responses, and separate live evidence. Testing exposed the occupied default port, and the implementation was corrected and retested as documented above. The extra synthetic probe addressed a coverage gap without weakening the threshold. Codex made and retested these changes under my testing instructions.
 
 Third, Codex ran a documentation review before the first commit, and I approved that pre-commit review before the repository history was created. It corrected three overstatements in the draft wording: the discourse-marker list is now described as disclosed in source rather than externally validated, preserved decisions are no longer implied to be tamper-resistant, and automated checks are distinguished from personal review. The design did not change. [The planning sequence](evidence/planning_sequence.json) records these corrections with the earlier timestamps and hashes preserved.
+
+Fourth, I had Claude (Anthropic) audit the finished project before submission:
+- It removed an internal rubric self-audit that did not belong in the repository.
+- It confirmed that `config.py`, `scoring.py`, the tests and this README use the same weights, thresholds and rate limit.
+- It reran the 53 offline tests, all passing.
+- It exercised every endpoint over local HTTP on 2026-11-27 with the Groq key blanked, so no external call could be made:
+  - malformed or missing input returned 400;
+  - a failed semantic signal and text under 20 tokens were both forced to `uncertain`, with the reasons listed;
+  - an appeal moved the item to `under_review` and kept the original attribution, and an unknown `content_id` returned 404;
+  - `/log`, `/analytics` (7 metrics) and `/dashboard` responded;
+  - the certificate came back `self_attested` with its limitation stated;
+  - the 11th submission inside a minute returned 429 with `Retry-After: 60`.
+
+The live Groq results above come from the earlier 2026-10-12 run; this audit made no new model calls.
 
 The synthetic examples and metadata stories are test fixtures. Attestation and appeal API calls are automated exercises, not fabricated human verification or review. I have kept the model prompt and actual outputs so the assistance and its limits are inspectable.
 
