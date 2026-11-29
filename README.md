@@ -329,6 +329,12 @@ The live Groq results above come from the earlier 2026-10-12 run; this audit mad
 
 The synthetic examples and metadata stories are test fixtures. Attestation and appeal API calls are automated exercises, not fabricated human verification or review. I have kept the model prompt and actual outputs so the assistance and its limits are inspectable.
 
+## Portfolio Walkthrough
+
+[Watch the Provenance Guard walkthrough (2:59)](https://drive.google.com/file/d/1y7A5uOX8yWkKzCZw47FZxtQH3DLc4rdj/view?usp=drivesdk)
+
+The recording demonstrates the local API in offline mode, including uncertainty handling, an appeal, rate limiting, and the analytics dashboard. The separate live Groq validation results are documented above.
+
 ## Repository Files and Security
 
 | Files | Purpose |
