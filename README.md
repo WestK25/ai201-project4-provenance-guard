@@ -333,7 +333,9 @@ The synthetic examples and metadata stories are test fixtures. Attestation and a
 
 [Watch the Provenance Guard walkthrough (2:59)](https://drive.google.com/file/d/1y7A5uOX8yWkKzCZw47FZxtQH3DLc4rdj/view?usp=drivesdk)
 
-The recording demonstrates the local API in offline mode, including uncertainty handling, an appeal, rate limiting, and the analytics dashboard. The separate live Groq validation results are documented above.
+I recorded this walkthrough with semantic detection deliberately offline. The health endpoint returned `ok`, listed `openai/gpt-oss-120b` as the configured model and showed `semantic_configured: false`. I submitted text and inspected the structural and lexical scores. With the semantic signal at its neutral value, the API returned an AI likelihood of 0.3856, confidence of 0.2288 and an `uncertain` label.
+
+I appealed that decision and saw `under_review` alongside the original classification. I then triggered HTTP 429 and opened the dashboard. It showed one submission, one appeal, a 100% appeal rate and average confidence of 0.229. The earlier [live Groq run](evidence/live_validation.json) records the semantic signal with the provider available.
 
 ## Repository Files and Security
 
